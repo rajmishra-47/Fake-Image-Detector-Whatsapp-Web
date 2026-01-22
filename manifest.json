@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "AI Media Detector for WhatsApp Web",
+  "version": "1.0.0",
+  "description": "Detect AI-generated media in WhatsApp Web by analyzing metadata",
+  "permissions": [
+    "scripting",
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["ai-detector.js", "metadata-extractor.js", "content.js"],
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Media Detector"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["ai-detector.js", "metadata-extractor.js"],
+      "matches": ["https://web.whatsapp.com/*"]
+    }
+  ]
+}
